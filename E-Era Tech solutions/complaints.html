@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EERA TECH | Complaints & Support</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family: "Inter", sans-serif;
+      background:#f5f5f5;
+      color:#111827;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      width:100%;
+      padding:22px 8%;
+      background:#ffffff;
+      border-bottom:1px solid #e5e7eb;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:24px;
+      font-weight:700;
+      color:#111827;
+      letter-spacing:1px;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:35px;
+    }
+
+    .nav-links a{
+      color:#374151;
+      font-size:15px;
+      font-weight:500;
+      transition:0.3s ease;
+    }
+
+    .nav-links a:hover{
+      color:#000;
+    }
+
+    .nav-btn{
+      padding:12px 22px;
+      background:#111827;
+      color:#fff !important;
+      border-radius:12px;
+      font-size:14px;
+    }
+
+    /* HERO */
+
+    .hero{
+      width:100%;
+      padding:100px 8% 60px;
+    }
+
+    .small-title{
+      font-size:14px;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      color:#6b7280;
+      margin-bottom:15px;
+    }
+
+    .hero h1{
+      font-size:64px;
+      line-height:1.1;
+      margin-bottom:25px;
+      max-width:800px;
+    }
+
+    .hero p{
+      font-size:18px;
+      line-height:1.9;
+      color:#6b7280;
+      max-width:850px;
+    }
+
+    /* CONTENT */
+
+    .content{
+      width:100%;
+      padding:0 8% 100px;
+    }
+
+    .card{
+      background:#ffffff;
+      border:1px solid #e5e7eb;
+      border-radius:24px;
+      padding:45px;
+      margin-bottom:35px;
+    }
+
+    .card h2{
+      font-size:32px;
+      margin-bottom:25px;
+    }
+
+    .card p{
+      color:#4b5563;
+      line-height:1.9;
+      font-size:16px;
+      margin-bottom:20px;
+    }
+
+    /* STEPS */
+
+    .steps{
+      display:flex;
+      flex-direction:column;
+      gap:25px;
+      margin-top:30px;
+    }
+
+    .step{
+      display:flex;
+      gap:25px;
+      align-items:flex-start;
+      padding:25px;
+      border:1px solid #e5e7eb;
+      border-radius:18px;
+      background:#fafafa;
+    }
+
+    .step-number{
+      min-width:55px;
+      height:55px;
+      background:#111827;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:50%;
+      font-size:20px;
+      font-weight:700;
+    }
+
+    .step-content h3{
+      font-size:22px;
+      margin-bottom:10px;
+    }
+
+    .step-content p{
+      margin-bottom:0;
+    }
+
+    /* CONTACT BOX */
+
+    .contact-box{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+      margin-top:35px;
+    }
+
+    .contact-item{
+      padding:25px;
+      border-radius:18px;
+      background:#fafafa;
+      border:1px solid #e5e7eb;
+    }
+
+    .contact-item h4{
+      margin-bottom:10px;
+      font-size:18px;
+    }
+
+    .contact-item p,
+    .contact-item a{
+      color:#6b7280;
+      line-height:1.7;
+      font-size:15px;
+    }
+
+    /* CTA */
+
+    .cta{
+      margin-top:60px;
+      text-align:center;
+      padding:60px 40px;
+      border-radius:28px;
+      background:#111827;
+      color:#fff;
+    }
+
+    .cta h2{
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .cta p{
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+      color:#d1d5db;
+      margin-bottom:35px;
+    }
+
+    .cta-btn{
+      display:inline-block;
+      padding:16px 34px;
+      background:#fff;
+      color:#111827;
+      border-radius:14px;
+      font-weight:600;
+    }
+
+    /* FOOTER */
+
+    .footer{
+      width:100%;
+      padding:60px 8%;
+      background:#f5f5f5;
+    }
+
+    .footer-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:30px;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .footer-top p{
+      font-size:13px;
+      color:#6b7280;
+      letter-spacing:1px;
+    }
+
+    .footer-links{
+      display:flex;
+      gap:35px;
+      flex-wrap:wrap;
+    }
+
+    .footer-links a{
+      color:#374151;
+      font-size:13px;
+      font-weight:500;
+    }
+
+    .footer-box{
+      background:#ffffff;
+      border:1px solid #e5e7eb;
+      border-radius:18px;
+      padding:30px;
+    }
+
+    .footer-company{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      color:#374151;
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .footer-line{
+      width:100%;
+      height:1px;
+      background:#e5e7eb;
+      margin:25px 0;
+    }
+
+    .footer-text{
+      color:#6b7280;
+      line-height:1.8;
+      font-size:14px;
+      max-width:900px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      .navbar{
+        padding:20px;
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+      }
+
+      .hero{
+        padding:70px 20px 40px;
+      }
+
+      .hero h1{
+        font-size:42px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+
+      .content{
+        padding:0 20px 70px;
+      }
+
+      .card{
+        padding:28px;
+      }
+
+      .step{
+        flex-direction:column;
+      }
+
+      .cta{
+        padding:40px 20px;
+      }
+
+      .cta h2{
+        font-size:32px;
+      }
+
+      .footer{
+        padding:40px 20px;
+      }
+
+      .footer-top{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+
+    <div class="logo">
+      EERA TECH
+    </div>
+
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Services</a>
+      <a href="#">Projects</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+
+      <a href="#" class="nav-btn">
+        Start Project
+      </a>
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <p class="small-title">
+      Legal & Compliance
+    </p>
+
+    <h1>
+      Complaints & Support
+    </h1>
+
+    <p>
+      EERA TECH is committed to resolving your concerns quickly,
+      professionally, and fairly. If you experience any issues with
+      our services, communication, or project delivery, please follow
+      the complaint resolution process below.
+    </p>
+
+  </section>
+
+  <!-- CONTENT -->
+
+  <section class="content">
+
+    <div class="card">
+
+      <h2>
+        How to Make a Complaint
+      </h2>
+
+      <p>
+        We are committed to handling every complaint with transparency,
+        professionalism, and fairness. Please follow the process below.
+      </p>
+
+      <div class="steps">
+
+        <div class="step">
+
+          <div class="step-number">
+            1
+          </div>
+
+          <div class="step-content">
+
+            <h3>
+              Contact EERA TECH Directly
+            </h3>
+
+            <p>
+              Please contact our support or project management team
+              directly and explain your concern or issue in detail.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="step">
+
+          <div class="step-number">
+            2
+          </div>
+
+          <div class="step-content">
+
+            <h3>
+              Internal Review Process
+            </h3>
+
+            <p>
+              If your issue is not resolved promptly, EERA TECH will
+              conduct an internal review and provide a formal response
+              after investigating the matter thoroughly.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="step">
+
+          <div class="step-number">
+            3
+          </div>
+
+          <div class="step-content">
+
+            <h3>
+              Resolution & Follow-Up
+            </h3>
+
+            <p>
+              We aim to resolve all complaints fairly and efficiently,
+              while maintaining professional communication throughout
+              the process.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- CONTACT -->
+
+    <div class="card">
+
+      <h2>
+        Contact EERA TECH
+      </h2>
+
+      <div class="contact-box">
+
+        <div class="contact-item">
+          <h4>Phone</h4>
+          <p>+91 98765 43210</p>
+        </div>
+
+        <div class="contact-item">
+          <h4>Email</h4>
+          <p>hello@eeratech.com</p>
+        </div>
+
+        <div class="contact-item">
+          <h4>Office</h4>
+          <p>
+            Abids, Chirag Ali Lane,<br>
+            Hyderabad, India
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+
+    <div class="cta">
+
+      <h2>
+        Let’s Build Something Exceptional
+      </h2>
+
+      <p>
+        Whether you're launching a startup, scaling globally,
+        or building a premium digital presence — EERA TECH
+        is ready to help you create modern digital experiences
+        that stand out.
+      </p>
+
+      <a href="#" class="cta-btn">
+        Book a Consultation
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="footer-top">
+
+      <p>
+        © 2026 EERA TECH. All Rights Reserved.
+      </p>
+
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Complaints</a>
+        <a href="#">Website Disclosure Information</a>
+      </div>
+
+    </div>
+
+    <div class="footer-box">
+
+      <div class="footer-company">
+        <span>EERA TECH Pvt Ltd</span>
+        <span>|</span>
+        <span>Global Creative & AI Agency</span>
+        
+      </div>
+
+      <div class="footer-line"></div>
+
+      <p class="footer-text">
+        EERA TECH creates modern digital experiences, branding,
+        websites, AI-powered solutions, automation systems,
+        and creative strategies for ambitious brands worldwide.
+      </p>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>

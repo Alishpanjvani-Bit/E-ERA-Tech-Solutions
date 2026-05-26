@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team | EeraTech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --logo-magenta: #C026D3;
+            --logo-blue: #2563eb;
+            --logo-cyan: #22d3ee;
+            --brand-primary: #0f172a;
+            --brand-gradient: linear-gradient(135deg, #C026D3 0%, #3B82F6 50%, #22D3EE 100%);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            background-color: #ffffff;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .text-gradient {
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-brand-gradient {
+            background: var(--brand-gradient);
+        }
+
+        /* --- Custom Navigation --- */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--brand-gradient);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* --- Leadership / Stewards --- */
+        .steward-img-wrap {
+            position: relative;
+            border-radius: 2rem;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .steward-img-wrap img {
+            transition: all 0.6s ease;
+        }
+        .team-card:hover .steward-img-wrap {
+            transform: scale(1.05);
+            box-shadow: 0 30px 60px -12px rgba(192, 38, 211, 0.25);
+        }
+        .team-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 1rem;
+            background: var(--brand-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        #back-to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* --- 3D Flip Modal Styles --- */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+<div id="navbar"></div>
+
+
+    <!-- Team Section -->
+    <main class="flex-grow bg-slate-50/30 pt-40 pb-32">
+        <section id="leadership" class="px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col items-center text-center mb-24 reveal active">
+                    <h1 class="text-6xl md:text-7xl font-medium text-slate-900 mb-8">Meet Our <span class="serif italic text-gradient">Team.</span></h1>
+                    <p class="text-slate-500 text-xl max-w-2xl font-light">Combining institutional heritage with cutting-edge digital foresight. These are the visionaries driving our digital excellence.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16 justify-items-center">
+                    
+                    <!-- Member 1 -->
+                    <div class="team-card group reveal w-full max-w-sm cursor-pointer"
+                         onclick="openMemberModal(this)"
+                         data-name="Alish Panjvani"
+                         data-role="Co-Founder & CEO"
+                         data-desc="Leads EeraTech’s strategic vision, business expansion, and global operations while building strong partnerships that drive innovation and long-term growth."
+                         data-img="team photos/ChatGPT Image May 27, 2026, 01_13_36 AM.png"
+                         data-color="#2563eb">
+                        <div class="steward-img-wrap aspect-[3/4] mb-8 bg-slate-100 shadow-md">
+                            <div class="absolute inset-0 bg-brand-gradient opacity-0 group-hover:opacity-20 transition-opacity z-10"></div>
+                            <img src="team photos/ChatGPT Image May 27, 2026, 01_13_36 AM.png" alt="Alish Panjvani" class="w-full h-full object-cover relative z-0">
+                        </div>
+                        <h4 class="text-3xl font-bold text-slate-900 text-center mb-2 group-hover:text-blue-600 transition-colors">Alish Panjvani</h4>
+                        <p class="text-sm font-black uppercase text-blue-600 text-center tracking-[0.2em] mb-3">Co-Founder & CEO</p>
+                        <p class="text-slate-500 text-center text-sm leading-relaxed px-4 opacity-70">Click to view profile</p>
+                    </div>
+
+                    <!-- Member 2 -->
+                    <div class="team-card group reveal w-full max-w-sm cursor-pointer" style="transition-delay: 0.1s"
+                         onclick="openMemberModal(this)"
+                         data-name="Renish Popatiya"
+                         data-role="Co-Founder & COO"
+                         data-desc="Manages operations, execution strategies, and workflow optimization to ensure smooth delivery of innovative digital solutions and scalable business growth."
+                         data-img="https://scontent.xx.fbcdn.net/v/t1.15752-9/682490535_1310374017120951_7829335210378984954_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=9f807c&_nc_ohc=CXNtjI7zh8IQ7kNvwEt76v1&_nc_oc=AdpzBbGxWxNdbSbsmTE2jPtyM4UE_U19-XNeQhw7zb2d-j3G8Gh96svJpImRGNApZTZk4EbIecigdj-oDCUCTJoJ&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&oh=03_Q7cD5QFjotXGwQbJgodcj9YtaEqjvmRNsdW5Wych_d3C3mTv1A&oe=6A364307"
+                         data-color="#2563eb">
+                        <div class="steward-img-wrap aspect-[3/4] mb-8 bg-slate-100 shadow-md">
+                            <div class="absolute inset-0 bg-brand-gradient opacity-0 group-hover:opacity-20 transition-opacity z-10"></div>
+                            <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/682490535_1310374017120951_7829335210378984954_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=9f807c&_nc_ohc=CXNtjI7zh8IQ7kNvwEt76v1&_nc_oc=AdpzBbGxWxNdbSbsmTE2jPtyM4UE_U19-XNeQhw7zb2d-j3G8Gh96svJpImRGNApZTZk4EbIecigdj-oDCUCTJoJ&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&oh=03_Q7cD5QFjotXGwQbJgodcj9YtaEqjvmRNsdW5Wych_d3C3mTv1A&oe=6A364307" alt="Renish Popatiya" class="w-full h-full object-cover relative z-0">
+                        </div>
+                        <h4 class="text-3xl font-bold text-slate-900 text-center mb-2 group-hover:text-blue-600 transition-colors">Renish Popatiya</h4>
+                        <p class="text-sm font-black uppercase text-blue-600 text-center tracking-[0.2em] mb-3">Co-Founder & COO</p>
+                        <p class="text-slate-500 text-center text-sm leading-relaxed px-4 opacity-70">Click to view profile</p>
+                    </div>
+
+                    <!-- Member 3 -->
+                    <div class="team-card group reveal w-full max-w-sm cursor-pointer" style="transition-delay: 0.2s"
+                         onclick="openMemberModal(this)"
+                         data-name="Sneha Popatiya"
+                         data-role="Graphic Designer"
+                         data-desc="Drives creative design and visual storytelling, crafting impactful brand identities and modern visuals that elevate the digital presence of clients and businesses."
+                         data-img="https://scontent.fhyd14-2.fna.fbcdn.net/v/t1.15752-9/683051126_2477254292726694_8925628194072372843_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=100&ccb=1-7&_nc_sid=9f807c&_nc_ohc=7M-tq5S89cwQ7kNvwHubmnP&_nc_oc=AdoCImgeewNH85WXWJmwRk443Opkk3y7FLndgdZi6mLEVYtysANyMid8YRgrVu99p_RMBFM5L0-phArcvxUcXR6D&_nc_zt=23&_nc_ht=scontent.fhyd14-2.fna&_nc_ss=7b6a8&oh=03_Q7cD5QGWSJoriRlb7P2Hp39XXz3FxAxdYJxfK5IZ1suLy-ITOw&oe=6A362B8C"
+                         data-color="var(--logo-magenta)">
+                        <div class="steward-img-wrap aspect-[3/4] mb-8 bg-slate-100 shadow-md">
+                            <div class="absolute inset-0 bg-brand-gradient opacity-0 group-hover:opacity-20 transition-opacity z-10"></div>
+                            <img src="https://scontent.fhyd14-2.fna.fbcdn.net/v/t1.15752-9/683051126_2477254292726694_8925628194072372843_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=100&ccb=1-7&_nc_sid=9f807c&_nc_ohc=7M-tq5S89cwQ7kNvwHubmnP&_nc_oc=AdoCImgeewNH85WXWJmwRk443Opkk3y7FLndgdZi6mLEVYtysANyMid8YRgrVu99p_RMBFM5L0-phArcvxUcXR6D&_nc_zt=23&_nc_ht=scontent.fhyd14-2.fna&_nc_ss=7b6a8&oh=03_Q7cD5QGWSJoriRlb7P2Hp39XXz3FxAxdYJxfK5IZ1suLy-ITOw&oe=6A362B8C" alt="Sneha Popatiya" class="w-full h-full object-cover relative z-0">
+                        </div>
+                        <h4 class="text-3xl font-bold text-slate-900 text-center mb-2 group-hover:text-magenta-500 transition-colors">Sneha Popatiya</h4>
+                        <p class="text-sm font-black uppercase text-magenta-500 text-center tracking-[0.2em] mb-3" style="color: var(--logo-magenta);">Graphic Designer</p>
+                        <p class="text-slate-500 text-center text-sm leading-relaxed px-4 opacity-70">Click to view profile</p>
+                    </div>
+
+                    <!-- Member 4 -->
+                    <div class="team-card group reveal w-full max-w-sm cursor-pointer" style="transition-delay: 0.3s"
+                         onclick="openMemberModal(this)"
+                         data-name="Alvin Panjvani"
+                         data-role="Brand Manager"
+                         data-desc="Leads brand strategy and market positioning, ensuring EeraTech maintains a strong, modern identity across digital platforms, campaigns, and customer experiences."
+                         data-img="https://scontent.xx.fbcdn.net/v/t1.15752-9/702174011_1311085934324787_5343740779911023400_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=103&ccb=1-7&_nc_sid=9f807c&_nc_ohc=jNE5OnzpavIQ7kNvwEyA_UT&_nc_oc=AdpIC7Yk5m2bpsCNJqesquMFXWKIbxLhB-7gWbr14iLJcX75ewZzUs3tdUhB1XlRQq9d-RK2B0s1ao7ZFZr5EMZa&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&oh=03_Q7cD5QE0wKYe2kULwFSExIhoHNvT6GDm3M04lh_T6toX9WZpLA&oe=6A360D2A"
+                         data-color="var(--logo-cyan)">
+                        <div class="steward-img-wrap aspect-[3/4] mb-8 bg-slate-100 shadow-md">
+                            <div class="absolute inset-0 bg-brand-gradient opacity-0 group-hover:opacity-20 transition-opacity z-10"></div>
+                            <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/702174011_1311085934324787_5343740779911023400_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=103&ccb=1-7&_nc_sid=9f807c&_nc_ohc=jNE5OnzpavIQ7kNvwEyA_UT&_nc_oc=AdpIC7Yk5m2bpsCNJqesquMFXWKIbxLhB-7gWbr14iLJcX75ewZzUs3tdUhB1XlRQq9d-RK2B0s1ao7ZFZr5EMZa&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&oh=03_Q7cD5QE0wKYe2kULwFSExIhoHNvT6GDm3M04lh_T6toX9WZpLA&oe=6A360D2A" alt="Alvin Panjvani" class="w-full h-full object-cover relative z-0">
+                        </div>
+                        <h4 class="text-3xl font-bold text-slate-900 text-center mb-2 group-hover:text-cyan-500 transition-colors">Alvin Panjvani</h4>
+                        <p class="text-sm font-black uppercase text-cyan-500 text-center tracking-[0.2em] mb-3" style="color: var(--logo-cyan);">Brand Manager</p>
+                        <p class="text-slate-500 text-center text-sm leading-relaxed px-4 opacity-70">Click to view profile</p>
+                    </div>
+
+                    <!-- Member 5 -->
+                    <div class="team-card group reveal w-full max-w-sm cursor-pointer" style="transition-delay: 0.4s"
+                         onclick="openMemberModal(this)"
+                         data-name="Aman Sorthiya"
+                         data-role="Lead Communication"
+                         data-desc="Handles client communication, brand interactions, and strategic coordination to ensure clear collaboration and a seamless experience across every project."
+                         data-img="https://scontent.xx.fbcdn.net/v/t1.15752-9/702449792_1615152776227687_2898800726194467173_n.png?stp=dst-png_s960x960&_nc_cat=108&ccb=1-7&_nc_sid=9f807c&_nc_ohc=aMZyZ5cLBDEQ7kNvwFuvBzp&_nc_oc=AdrYlBp1EzmzWNMEYBk5O9mz4aMTMwrA7gnZdJUdHqgoaauiMG9-Dy76V-5N73PSMMpxL32D7L5opxamgaLHflxn&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&oh=03_Q7cD5QE5Nj0oe3NmD_GODjMnvECVthWQjpekQNbzSUcyNiFBbg&oe=6A362473"
+                         data-color="#1e293b">
+                        <div class="steward-img-wrap aspect-[3/4] mb-8 bg-slate-100 shadow-md">
+                            <div class="absolute inset-0 bg-brand-gradient opacity-0 group-hover:opacity-20 transition-opacity z-10"></div>
+                            <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/702449792_1615152776227687_2898800726194467173_n.png?stp=dst-png_s960x960&_nc_cat=108&ccb=1-7&_nc_sid=9f807c&_nc_ohc=aMZyZ5cLBDEQ7kNvwFuvBzp&_nc_oc=AdrYlBp1EzmzWNMEYBk5O9mz4aMTMwrA7gnZdJUdHqgoaauiMG9-Dy76V-5N73PSMMpxL32D7L5opxamgaLHflxn&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&oh=03_Q7cD5QE5Nj0oe3NmD_GODjMnvECVthWQjpekQNbzSUcyNiFBbg&oe=6A362473" alt="Aman Sorthiya" class="w-full h-full object-cover relative z-0">
+                        </div>
+                        <h4 class="text-3xl font-bold text-slate-900 text-center mb-2 group-hover:text-slate-700 transition-colors">Aman Sorthiya</h4>
+                        <p class="text-sm font-black uppercase text-slate-800 text-center tracking-[0.2em] mb-3">Lead Communication</p>
+                        <p class="text-slate-500 text-center text-sm leading-relaxed px-4 opacity-70">Click to view profile</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 3D Flip Modal Overlay -->
+    <div id="member-modal" class="fixed inset-0 z-[200] flex items-center justify-center bg-slate-900/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-500 p-6" onclick="closeMemberModal()">
+        <button onclick="closeMemberModal()" class="absolute top-8 right-8 text-white hover:text-magenta-400 transition-colors z-10">
+            <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        
+        <div class="perspective-1000 w-full max-w-md aspect-[3/4]" onclick="event.stopPropagation()">
+            <div id="modal-flip-inner" class="relative w-full h-full transition-transform duration-700 transform-style-3d">
+                
+                <!-- Front (Large Image) -->
+                <div class="absolute inset-0 backface-hidden rounded-[2rem] overflow-hidden shadow-2xl bg-slate-100">
+                    <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                </div>
+
+                <!-- Back (Detailed Info) -->
+                <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-[2rem] overflow-hidden shadow-2xl bg-white border border-slate-100 p-8 md:p-12 flex flex-col items-center justify-center text-center">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-gradient opacity-10 rounded-bl-[5rem]"></div>
+                    <div class="absolute bottom-0 left-0 w-32 h-32 bg-brand-gradient opacity-10 rounded-tr-[5rem]"></div>
+                    
+                    <h3 id="modal-name" class="text-4xl md:text-5xl font-bold text-slate-900 mb-2"></h3>
+                    <p id="modal-role" class="text-sm md:text-base font-black uppercase tracking-[0.2em] mb-6"></p>
+                    <div class="w-12 h-1 bg-brand-gradient mb-6"></div>
+                    <p id="modal-desc" class="text-slate-500 text-lg leading-relaxed"></p>
+                    
+                    <!-- Decorative LinkedIn Icon on the back -->
+                    <div class="mt-8 flex space-x-4">
+                        <a href="#" class="w-12 h-12 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 hover:text-blue-600 transition-colors hover:shadow-md">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <a id="back-to-top" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg>
+    </a>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        const reveal = () => {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    el.classList.add("active");
+                }
+            });
+        };
+
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("scroll", () => {
+            const btt = document.getElementById('back-to-top');
+            if (window.scrollY > 500) btt.classList.add('visible');
+            else btt.classList.remove('visible');
+        });
+
+        // Initialize
+        reveal();
+
+        // --- 3D Flip Modal Logic ---
+        function openMemberModal(element) {
+            const modal = document.getElementById('member-modal');
+            const flipInner = document.getElementById('modal-flip-inner');
+            
+            // Populate Modal Data
+            document.getElementById('modal-img').src = element.getAttribute('data-img');
+            document.getElementById('modal-name').textContent = element.getAttribute('data-name');
+            document.getElementById('modal-role').textContent = element.getAttribute('data-role');
+            document.getElementById('modal-desc').textContent = element.getAttribute('data-desc');
+            
+            // Set Role Color dynamically to match brand styling
+            const roleColor = element.getAttribute('data-color') || '#2563eb';
+            document.getElementById('modal-role').style.color = roleColor;
+            
+            // Show Modal Overlay
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.classList.add('opacity-100', 'pointer-events-auto');
+            document.body.classList.add('overflow-hidden');
+            
+            // Trigger 3D Flip after a tiny delay for cinematic effect
+            setTimeout(() => {
+                flipInner.classList.add('rotate-y-180');
+            }, 300);
+        }
+
+        function closeMemberModal() {
+            const modal = document.getElementById('member-modal');
+            const flipInner = document.getElementById('modal-flip-inner');
+            
+            // Un-flip first
+            flipInner.classList.remove('rotate-y-180');
+            
+            // Hide overlay after card un-flips
+            setTimeout(() => {
+                modal.classList.remove('opacity-100', 'pointer-events-auto');
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                document.body.classList.remove('overflow-hidden');
+            }, 400);
+        }
+    </script>
+</body>
+<div id="footer"></div>
+
+<script>
+
+fetch('navbar.html')
+.then(res => res.text())
+.then(data => {
+
+document.getElementById('navbar').innerHTML = data
+
+})
+
+fetch('Footer.html')
+.then(res => res.text())
+.then(data => {
+
+document.getElementById('footer').innerHTML = data
+
+})
+
+function toggleMenu(){
+
+const menu =
+document.getElementById('mobile-menu')
+
+menu.classList.toggle('hidden')
+
+}
+
+</script>
+</html>

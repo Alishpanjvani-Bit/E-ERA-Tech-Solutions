@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EERA TECH | Website Disclosure Information</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:"Inter",sans-serif;
+      background:#f5f5f5;
+      color:#111827;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      width:100%;
+      padding:22px 8%;
+      background:#fff;
+      border-bottom:1px solid #e5e7eb;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:24px;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:35px;
+    }
+
+    .nav-links a{
+      color:#374151;
+      font-size:15px;
+      font-weight:500;
+      transition:.3s;
+    }
+
+    .nav-links a:hover{
+      color:#000;
+    }
+
+    .nav-btn{
+      background:#111827;
+      color:#fff !important;
+      padding:12px 22px;
+      border-radius:12px;
+      font-size:14px;
+    }
+
+    /* HERO */
+
+    .hero{
+      width:100%;
+      padding:100px 8% 60px;
+    }
+
+    .small-title{
+      font-size:14px;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      color:#6b7280;
+      margin-bottom:15px;
+    }
+
+    .hero h1{
+      font-size:62px;
+      line-height:1.1;
+      margin-bottom:25px;
+      max-width:900px;
+    }
+
+    .hero p{
+      max-width:850px;
+      font-size:18px;
+      line-height:1.9;
+      color:#6b7280;
+    }
+
+    /* CONTENT */
+
+    .content{
+      width:100%;
+      padding:0 8% 100px;
+      display:flex;
+      flex-direction:column;
+      gap:35px;
+    }
+
+    .card{
+      background:#fff;
+      border:1px solid #e5e7eb;
+      border-radius:24px;
+      padding:45px;
+    }
+
+    .card h2{
+      font-size:32px;
+      margin-bottom:22px;
+    }
+
+    .card h3{
+      font-size:24px;
+      margin-bottom:18px;
+      margin-top:25px;
+    }
+
+    .card p{
+      color:#4b5563;
+      line-height:1.9;
+      font-size:16px;
+      margin-bottom:18px;
+    }
+
+    .card ul{
+      padding-left:20px;
+    }
+
+    .card ul li{
+      margin-bottom:15px;
+      line-height:1.8;
+      color:#4b5563;
+    }
+
+    .info-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:25px;
+      margin-top:30px;
+    }
+
+    .info-box{
+      background:#fafafa;
+      border:1px solid #e5e7eb;
+      border-radius:18px;
+      padding:25px;
+    }
+
+    .info-box h4{
+      margin-bottom:10px;
+      font-size:18px;
+    }
+
+    .info-box p{
+      margin-bottom:0;
+      font-size:15px;
+    }
+
+    /* PROCESS */
+
+    .steps{
+      display:flex;
+      flex-direction:column;
+      gap:22px;
+      margin-top:30px;
+    }
+
+    .step{
+      display:flex;
+      gap:25px;
+      padding:25px;
+      background:#fafafa;
+      border-radius:18px;
+      border:1px solid #e5e7eb;
+    }
+
+    .step-number{
+      width:55px;
+      height:55px;
+      min-width:55px;
+      background:#111827;
+      color:#fff;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:20px;
+    }
+
+    .step-content h4{
+      font-size:22px;
+      margin-bottom:10px;
+    }
+
+    /* TABLE */
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:25px;
+    }
+
+    table th{
+      background:#111827;
+      color:#fff;
+      text-align:left;
+      padding:18px;
+      font-size:15px;
+    }
+
+    table td{
+      border:1px solid #e5e7eb;
+      padding:18px;
+      color:#4b5563;
+      line-height:1.8;
+      font-size:15px;
+      background:#fff;
+    }
+
+    /* CTA */
+
+    .cta{
+      background:#111827;
+      color:#fff;
+      border-radius:28px;
+      padding:70px 40px;
+      text-align:center;
+    }
+
+    .cta h2{
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .cta p{
+      color:#d1d5db;
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+      margin-bottom:35px;
+    }
+
+    .cta-btn{
+      display:inline-block;
+      padding:16px 32px;
+      border-radius:14px;
+      background:#fff;
+      color:#111827;
+      font-weight:600;
+    }
+
+    /* FOOTER */
+
+    .footer{
+      width:100%;
+      padding:60px 8%;
+      background:#f5f5f5;
+    }
+
+    .footer-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:30px;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .footer-top p{
+      font-size:13px;
+      color:#6b7280;
+      letter-spacing:1px;
+    }
+
+    .footer-links{
+      display:flex;
+      gap:35px;
+      flex-wrap:wrap;
+    }
+
+    .footer-links a{
+      color:#374151;
+      font-size:13px;
+      font-weight:500;
+    }
+
+    .footer-box{
+      background:#fff;
+      border:1px solid #e5e7eb;
+      border-radius:18px;
+      padding:30px;
+    }
+
+    .footer-company{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      color:#374151;
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .footer-line{
+      width:100%;
+      height:1px;
+      background:#e5e7eb;
+      margin:25px 0;
+    }
+
+    .footer-text{
+      color:#6b7280;
+      line-height:1.8;
+      font-size:14px;
+      max-width:900px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      .navbar{
+        padding:20px;
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+      }
+
+      .hero{
+        padding:70px 20px 40px;
+      }
+
+      .hero h1{
+        font-size:42px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+
+      .content{
+        padding:0 20px 70px;
+      }
+
+      .card{
+        padding:28px;
+      }
+
+      .step{
+        flex-direction:column;
+      }
+
+      table{
+        display:block;
+        overflow-x:auto;
+      }
+
+      .cta{
+        padding:45px 20px;
+      }
+
+      .cta h2{
+        font-size:32px;
+      }
+
+      .footer{
+        padding:40px 20px;
+      }
+
+      .footer-top{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+
+    <div class="logo">
+      EERA TECH
+    </div>
+
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Services</a>
+      <a href="#">Projects</a>
+      <a href="#">About</a>
+      <a href="#">Legal</a>
+
+      <a href="#" class="nav-btn">
+        Start Project
+      </a>
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <p class="small-title">
+      Legal & Compliance
+    </p>
+
+    <h1>
+      Website Disclosure Information
+    </h1>
+
+    <p>
+      A guide to the services EERA TECH provides, how we work with clients,
+      our process, fees, communication standards, and operational policies
+      to ensure transparency and professionalism.
+    </p>
+
+  </section>
+
+  <!-- CONTENT -->
+
+  <section class="content">
+
+    <!-- IMPORTANT NOTICE -->
+
+    <div class="card">
+
+      <h2>
+        Important Notice
+      </h2>
+
+      <p>
+        Before engaging with EERA TECH, we recommend reviewing this
+        Website Disclosure Information carefully. This page outlines
+        important details about our services, processes, payments,
+        communication practices, and client responsibilities.
+      </p>
+
+      <div class="info-grid">
+
+        <div class="info-box">
+          <h4>Version</h4>
+          <p>WDI 1.0</p>
+        </div>
+
+        <div class="info-box">
+          <h4>Issue Date</h4>
+          <p>March 2026</p>
+        </div>
+
+        <div class="info-box">
+          <h4>Company</h4>
+          <p>EERA TECH</p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ABOUT -->
+
+    <div class="card">
+
+      <h2>
+        About EERA TECH
+      </h2>
+
+      <p>
+        EERA TECH is a global creative and technology agency focused on
+        premium digital experiences, branding, web development, AI-powered
+        systems, automation, and strategic creative solutions.
+      </p>
+
+      <p>
+        Founded by Alish and Renish, EERA TECH works with startups,
+        businesses, creators, and global brands to build visually modern,
+        scalable, and performance-driven digital ecosystems.
+      </p>
+
+      <div class="info-grid">
+
+        <div class="info-box">
+          <h4>Office</h4>
+          <p>
+            Abids, Chirag Ali Lane,<br>
+            Hyderabad, India
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h4>Email</h4>
+          <p>hello@eeratech.com</p>
+        </div>
+
+        <div class="info-box">
+          <h4>Website</h4>
+          <p>www.eeratech.com</p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- WHY CHOOSE -->
+
+    <div class="card">
+
+      <h2>
+        Why Choose EERA TECH
+      </h2>
+
+      <ul>
+        <li>Premium branding and modern digital experiences.</li>
+        <li>AI-powered workflows and creative automation systems.</li>
+        <li>Global-ready design and scalable development solutions.</li>
+        <li>Clear communication and transparent project workflows.</li>
+        <li>Creative strategy combined with performance-focused execution.</li>
+      </ul>
+
+    </div>
+
+    <!-- PROCESS -->
+
+    <div class="card">
+
+      <h2>
+        Our Process
+      </h2>
+
+      <div class="steps">
+
+        <div class="step">
+
+          <div class="step-number">1</div>
+
+          <div class="step-content">
+            <h4>Discovery & Strategy</h4>
+
+            <p>
+              We understand your goals, audience, brand positioning,
+              and technical requirements before starting any project.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="step">
+
+          <div class="step-number">2</div>
+
+          <div class="step-content">
+            <h4>Creative Planning</h4>
+
+            <p>
+              We build strategic concepts, branding direction,
+              user experience structure, and content planning.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="step">
+
+          <div class="step-number">3</div>
+
+          <div class="step-content">
+            <h4>Design & Development</h4>
+
+            <p>
+              We create premium visual systems, websites,
+              automation workflows, and scalable digital products.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="step">
+
+          <div class="step-number">4</div>
+
+          <div class="step-content">
+            <h4>Launch & Optimization</h4>
+
+            <p>
+              We test, optimise, and launch your project while
+              ensuring long-term support and scalability.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- FEES -->
+
+    <div class="card">
+
+      <h2>
+        Fees & Payments
+      </h2>
+
+      <p>
+        Project fees are determined based on project scope,
+        complexity, timelines, and required services.
+      </p>
+
+      <table>
+
+        <tr>
+          <th>Service Type</th>
+          <th>Description</th>
+        </tr>
+
+        <tr>
+          <td>Consultation</td>
+          <td>Initial strategy and discovery consultation.</td>
+        </tr>
+
+        <tr>
+          <td>Branding</td>
+          <td>Visual identity systems, brand strategy, and creative direction.</td>
+        </tr>
+
+        <tr>
+          <td>Web Development</td>
+          <td>Custom website design, development, and optimization.</td>
+        </tr>
+
+        <tr>
+          <td>Automation</td>
+          <td>AI workflows, integrations, and digital automation systems.</td>
+        </tr>
+
+        <tr>
+          <td>Ongoing Support</td>
+          <td>Maintenance, updates, optimization, and retainers.</td>
+        </tr>
+
+      </table>
+
+    </div>
+
+    <!-- PRIVACY -->
+
+    <div class="card">
+
+      <h2>
+        Privacy & Information Handling
+      </h2>
+
+      <p>
+        EERA TECH may collect project-related, business, and personal
+        information necessary to deliver our services effectively.
+      </p>
+
+      <ul>
+        <li>Information is kept confidential and protected.</li>
+        <li>Client data is used only for operational and service purposes.</li>
+        <li>We may work with international tools and cloud platforms.</li>
+        <li>Reasonable security measures are implemented to protect information.</li>
+      </ul>
+
+    </div>
+
+    <!-- COMPLAINTS -->
+
+    <div class="card">
+
+      <h2>
+        Complaints & Support
+      </h2>
+
+      <p>
+        If you have concerns regarding our services,
+        communication, or deliverables, please contact
+        EERA TECH directly.
+      </p>
+
+      <p>
+        We aim to review and resolve complaints fairly,
+        professionally, and efficiently.
+      </p>
+
+    </div>
+
+    <!-- CTA -->
+
+    <div class="cta">
+
+      <h2>
+        Let’s Build the Future Digitally
+      </h2>
+
+      <p>
+        EERA TECH helps ambitious brands create premium,
+        scalable, and globally competitive digital experiences.
+      </p>
+
+      <a href="#" class="cta-btn">
+        Book a Consultation
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="footer-top">
+
+      <p>
+        © 2026 EERA TECH. All Rights Reserved.
+      </p>
+
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Complaints</a>
+        <a href="#">Website Disclosure Information</a>
+      </div>
+
+    </div>
+
+    <div class="footer-box">
+
+      <div class="footer-company">
+        <span>EERA TECH Pvt Ltd</span>
+        <span>|</span>
+        <span>Global Creative & AI Agency</span>
+        
+      </div>
+
+      <div class="footer-line"></div>
+
+      <p class="footer-text">
+        EERA TECH creates modern digital experiences, branding,
+        websites, AI-powered systems, automation solutions,
+        and strategic digital experiences for ambitious brands worldwide.
+      </p>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>E-ERA TECH | Founder Access</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700;900&family=Poppins:wght@700;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+
+    --brand-blue:#0077FF;
+    --brand-teal:#00C49A;
+    --brand-magenta:#C026D3;
+    --brand-black:#1A1A1A;
+
+    --brand-gradient:
+    linear-gradient(
+    135deg,
+    var(--brand-blue) 0%,
+    var(--brand-teal) 100%
+    );
+
+    --brand-gradient-alt:
+    linear-gradient(
+    135deg,
+    var(--brand-magenta) 0%,
+    var(--brand-blue) 100%
+    );
+
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Inter',sans-serif;
+
+    background:
+    radial-gradient(circle at top left,
+    rgba(0,119,255,0.12),
+    transparent 25%),
+
+    radial-gradient(circle at bottom right,
+    rgba(0,196,154,0.12),
+    transparent 25%),
+
+    #ffffff;
+
+    color:var(--brand-black);
+
+    overflow-x:hidden;
+
+}
+
+/* CURSOR */
+
+#cursor{
+
+    width:8px;
+    height:8px;
+
+    background:var(--brand-blue);
+
+    border-radius:50%;
+
+    position:fixed;
+
+    pointer-events:none;
+
+    z-index:10000;
+
+}
+
+#cursor-follower{
+
+    width:40px;
+    height:40px;
+
+    border:1px solid var(--brand-blue);
+
+    border-radius:50%;
+
+    position:fixed;
+
+    pointer-events:none;
+
+    z-index:9999;
+
+    transition:
+    transform 0.15s ease,
+    width 0.3s,
+    height 0.3s;
+
+}
+
+/* NAV */
+
+.glass-nav{
+
+    background:rgba(255,255,255,0.85);
+
+    backdrop-filter:blur(25px);
+
+    border-bottom:
+    1px solid rgba(0,119,255,0.08);
+
+}
+
+.nav-link{
+
+    position:relative;
+
+    font-weight:600;
+
+    font-size:0.75rem;
+
+    text-transform:uppercase;
+
+    letter-spacing:0.1em;
+
+    color:var(--brand-black);
+
+}
+
+.nav-link::after{
+
+    content:'';
+
+    position:absolute;
+
+    width:0;
+    height:2px;
+
+    bottom:-6px;
+    left:50%;
+
+    background:var(--brand-gradient);
+
+    transition:0.4s;
+
+    transform:translateX(-50%);
+
+}
+
+.nav-link:hover::after{
+
+    width:100%;
+
+}
+
+/* TEXT */
+
+.text-gradient{
+
+    background:var(--brand-gradient);
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+}
+
+/* BUTTONS */
+
+.cta-primary{
+
+    background:var(--brand-gradient);
+
+    color:white;
+
+    transition:0.3s;
+
+}
+
+.cta-primary:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 15px 30px rgba(0,119,255,0.25);
+
+}
+
+.cta-magenta{
+
+    background:var(--brand-magenta);
+
+    color:white;
+
+    transition:0.3s;
+
+}
+
+.cta-magenta:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 15px 30px rgba(192,38,211,0.25);
+
+}
+
+/* HERO */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.hero h1{
+
+    font-family:'Playfair Display',serif;
+
+    font-size:clamp(4rem,10vw,8rem);
+
+    line-height:1;
+
+    font-weight:900;
+
+}
+
+.hero p{
+
+    font-size:1.25rem;
+
+    color:#64748B;
+
+    max-width:850px;
+
+    margin:auto;
+
+    line-height:1.8;
+
+}
+
+/* FLOATING ORBS */
+
+.orb{
+
+    position:absolute;
+
+    border-radius:9999px;
+
+    filter:blur(120px);
+
+    opacity:0.18;
+
+    animation:float 8s ease-in-out infinite;
+
+}
+
+.orb1{
+
+    width:420px;
+    height:420px;
+
+    background:var(--brand-blue);
+
+    top:-120px;
+    left:-120px;
+
+}
+
+.orb2{
+
+    width:340px;
+    height:340px;
+
+    background:var(--brand-magenta);
+
+    bottom:-100px;
+    right:-100px;
+
+    animation-delay:2s;
+
+}
+
+.orb3{
+
+    width:250px;
+    height:250px;
+
+    background:var(--brand-teal);
+
+    top:40%;
+    left:45%;
+
+    animation-delay:4s;
+
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-40px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+/* PREMIUM CARD */
+
+.premium-card{
+
+    background:#fff;
+
+    border:
+    1px solid rgba(0,0,0,0.05);
+
+    transition:0.6s;
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+.premium-card:hover{
+
+    transform:
+    scale(1.02)
+    translateY(-8px);
+
+    box-shadow:
+    0 40px 80px -15px rgba(0,119,255,0.12);
+
+    border-color:var(--brand-blue);
+
+}
+
+.premium-card::before{
+
+    content:'';
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:4px;
+
+    background:var(--brand-gradient);
+
+    transform:scaleX(0);
+
+    transition:0.6s;
+
+    transform-origin:left;
+
+}
+
+.premium-card:hover::before{
+
+    transform:scaleX(1);
+
+}
+
+/* LOGIN INPUT */
+
+.login-input{
+
+    width:100%;
+
+    padding:1.4rem 1.5rem;
+
+    border-radius:1.2rem;
+
+    border:1px solid #E2E8F0;
+
+    transition:0.3s;
+
+    font-size:1rem;
+
+}
+
+.login-input:focus{
+
+    outline:none;
+
+    border-color:var(--brand-blue);
+
+    box-shadow:
+    0 0 0 4px rgba(0,119,255,0.12);
+
+}
+
+/* DASHBOARD CARDS */
+
+.service-card{
+
+    transition:0.5s;
+
+    background:#fff;
+
+    border:
+    1px solid rgba(0,0,0,0.05);
+
+}
+
+.service-card:hover{
+
+    transform:
+    translateY(-10px)
+    scale(1.02);
+
+    box-shadow:
+    0 40px 80px rgba(0,0,0,0.12);
+
+}
+
+.svc-blue:hover{
+
+    background:var(--brand-blue);
+
+    color:white;
+
+}
+
+.svc-magenta:hover{
+
+    background:var(--brand-magenta);
+
+    color:white;
+
+}
+
+.svc-green:hover{
+
+    background:var(--brand-teal);
+
+    color:white;
+
+}
+
+/* REVEAL */
+
+.reveal{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    transition:1s;
+
+}
+
+.reveal.active{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+@media(max-width:1024px){
+
+    body{
+        cursor:auto;
+    }
+
+    #cursor,
+    #cursor-follower{
+        display:none;
+    }
+
+}
+
+</style>
+</head>
+
+<body class="overflow-x-hidden">
+
+<div id="navbar"></div>
+
+<!-- CURSOR -->
+
+<div id="cursor"></div>
+<div id="cursor-follower"></div>
+
+<!-- HERO -->
+
+<section class="hero px-6">
+
+    <!-- ORBS -->
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+
+        <div class="w-12 h-1 bg-blue-500 mx-auto mb-10"></div>
+
+        <h1 class="mb-10">
+
+            Control Your
+            <span class="text-gradient">
+                Digital Empire.
+            </span>
+
+        </h1>
+
+        <p class="mb-14">
+
+            Premium founder dashboard for managing
+            E-ERA TECH systems, branding,
+            digital infrastructure and future growth.
+
+        </p>
+
+        <a
+        href="#admin-login"
+        class="cta-primary px-14 py-7 rounded-2xl text-xl font-bold inline-flex items-center">
+
+            Launch Founder Access
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ADMIN LOGIN -->
+
+<section
+id="admin-login"
+class="py-40 px-6 bg-slate-50 relative overflow-hidden">
+
+    <div class="max-w-7xl mx-auto">
+
+        <!-- TITLE -->
+
+        <div class="text-center mb-24 reveal">
+
+            <div class="w-12 h-1 bg-blue-500 mx-auto mb-8"></div>
+
+            <h2 class="text-6xl md:text-8xl font-black uppercase leading-none mb-8">
+
+                Founder
+                <span class="text-gradient">
+                    Access.
+                </span>
+
+            </h2>
+
+            <p class="text-slate-500 text-xl max-w-3xl mx-auto leading-relaxed">
+
+                Secure administrative dashboard for founders
+                to control E-ERA TECH systems and operations.
+
+            </p>
+
+        </div>
+
+        <!-- GRID -->
+
+        <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+            <!-- LOGIN -->
+
+            <div
+            id="loginPanel"
+            class="premium-card rounded-[3rem] p-14 reveal">
+
+                <p class="text-[11px] font-black uppercase tracking-[0.4em] text-blue-500 mb-6">
+
+                    AUTHORIZED FOUNDERS ONLY
+
+                </p>
+
+                <h3 class="text-5xl font-black mb-5">
+
+                    Control Room
+
+                </h3>
+
+                <p class="text-slate-500 text-lg mb-10 leading-relaxed">
+
+                    Login to access the founder dashboard.
+
+                </p>
+
+                <form
+                id="founderLogin"
+                class="space-y-6">
+
+                    <div>
+
+                        <label class="block text-sm font-bold text-slate-700 mb-3 uppercase tracking-wider">
+
+                            Founder Username
+
+                        </label>
+
+                        <input
+                        type="email"
+                        id="founderUsername"
+                        placeholder="Enter Username"
+                        class="login-input"/>
+
+                    </div>
+
+                    <div>
+
+                        <label class="block text-sm font-bold text-slate-700 mb-3 uppercase tracking-wider">
+
+                            Founder Password
+
+                        </label>
+
+                        <input
+                        type="password"
+                        id="founderPassword"
+                        placeholder="Enter Password"
+                        class="login-input"/>
+
+                    </div>
+
+                    <!-- ERROR -->
+
+                    <div
+                    id="loginError"
+                    class="hidden bg-red-50 border border-red-200 text-red-500 px-5 py-4 rounded-2xl font-semibold">
+
+                        Invalid Founder Credentials
+
+                    </div>
+
+                    <!-- BUTTON -->
+
+                    <button
+                    type="submit"
+                    class="cta-primary w-full py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-sm">
+
+                        ACCESS CONTROL PANEL
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- DASHBOARD -->
+
+            <div
+            id="dashboardPanel"
+            class="hidden premium-card rounded-[3rem] p-14 reveal">
+
+                <p class="text-[11px] font-black uppercase tracking-[0.4em] text-blue-500 mb-6">
+
+                    E-ERA TECH ADMIN PANEL
+
+                </p>
+
+                <h3
+                id="welcomeFounder"
+                class="text-5xl font-black mb-5">
+
+                    Welcome Boss ALISH 👑
+
+                </h3>
+
+                <p class="text-slate-500 text-lg mb-12 leading-relaxed">
+
+                    What would you like to control today?
+
+                </p>
+
+                <!-- CARDS -->
+
+                <div class="space-y-6">
+
+                    <div
+                    class="service-card svc-blue rounded-[2rem] p-8">
+
+                        <h4 class="text-3xl font-bold mb-4">
+
+                            Website Systems
+
+                        </h4>
+
+                        <p class="leading-relaxed">
+
+                            Manage homepage content,
+                            services and digital systems.
+
+                        </p>
+
+                    </div>
+
+                    <div
+                    class="service-card svc-magenta rounded-[2rem] p-8">
+
+                        <h4 class="text-3xl font-bold mb-4">
+
+                            Testimonials
+
+                        </h4>
+
+                        <p class="leading-relaxed">
+
+                            Control reviews,
+                            trust badges and social proof.
+
+                        </p>
+
+                    </div>
+
+                    <div
+                    class="service-card svc-green rounded-[2rem] p-8">
+
+                        <h4 class="text-3xl font-bold mb-4">
+
+                            Branding Systems
+
+                        </h4>
+
+                        <p class="leading-relaxed">
+
+                            Manage visual identity,
+                            assets and future growth.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- LOGOUT -->
+
+                <button
+                onclick="logoutFounder()"
+                class="mt-10 cta-magenta px-10 py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-sm">
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SCRIPT -->
+
+<script type="module">
+
+import { createClient }
+from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+
+/* SUPABASE */
+
+const supabaseUrl =
+'https://vvczubpyejeehfomjscq.supabase.co'
+
+const supabaseKey =
+'sb_publishable_gO38orrfbR0wVPseFyApaA_zRzA5CBk'
+
+const supabase =
+createClient(
+supabaseUrl,
+supabaseKey
+)
+
+/* CURSOR */
+
+const cursor =
+document.getElementById('cursor')
+
+const follower =
+document.getElementById('cursor-follower')
+
+document.addEventListener('mousemove',(e)=>{
+
+cursor.style.transform =
+`translate3d(${e.clientX}px,${e.clientY}px,0)`
+
+follower.style.transform =
+`translate3d(${e.clientX-20}px,${e.clientY-20}px,0)`
+
+})
+
+/* REVEAL */
+
+const reveal = () => {
+
+const reveals =
+document.querySelectorAll('.reveal')
+
+reveals.forEach(el=>{
+
+const windowHeight =
+window.innerHeight
+
+const elementTop =
+el.getBoundingClientRect().top
+
+if(elementTop < windowHeight - 50){
+
+el.classList.add('active')
+
+}
+
+})
+
+}
+
+window.addEventListener('scroll',reveal)
+
+reveal()
+
+/* LOGIN */
+
+const founderLogin =
+document.getElementById('founderLogin')
+
+founderLogin.addEventListener('submit',
+async (e)=>{
+
+e.preventDefault()
+
+const email =
+document.getElementById('founderUsername')
+.value.trim()
+
+const password =
+document.getElementById('founderPassword')
+.value.trim()
+
+const { data, error } =
+await supabase.auth.signInWithPassword({
+
+email,
+password
+
+})
+
+if(error){
+
+document.getElementById('loginError')
+.classList.remove('hidden')
+
+return
+
+}
+
+/* SUCCESS */
+
+window.location.href =
+'admin-dashboard.html'
+
+})
+
+/* LOGOUT */
+
+window.logoutFounder = async function(){
+
+await supabase.auth.signOut()
+
+window.location.reload()
+
+}
+
+</script>
+
+</body>
+<div id="footer"></div>
+
+<script>
+
+fetch('navbar.html')
+.then(res => res.text())
+.then(data => {
+
+document.getElementById('navbar').innerHTML = data
+
+})
+
+fetch('Footer.html')
+.then(res => res.text())
+.then(data => {
+
+document.getElementById('footer').innerHTML = data
+
+})
+
+function toggleMenu(){
+
+const menu =
+document.getElementById('mobile-menu')
+
+menu.classList.toggle('hidden')
+
+}
+
+</script>
+</html>

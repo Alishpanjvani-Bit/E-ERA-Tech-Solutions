@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>E-ERA TECH | Testimonials</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700;900&family=Poppins:wght@900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--brand-blue:#0077FF;
+--brand-teal:#00C49A;
+--brand-magenta:#C026D3;
+--brand-black:#1A1A1A;
+
+--brand-gradient:
+linear-gradient(135deg,var(--brand-blue) 0%,var(--brand-teal) 100%);
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#fff;
+color:var(--brand-black);
+overflow-x:hidden;
+}
+
+h1,h2,h3{
+font-family:'Playfair Display',serif;
+}
+
+.text-gradient{
+background:var(--brand-gradient);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.glass-nav{
+background:rgba(255,255,255,.85);
+backdrop-filter:blur(25px);
+border-bottom:1px solid rgba(0,119,255,.08);
+}
+
+.nav-link{
+position:relative;
+font-weight:600;
+font-size:.75rem;
+text-transform:uppercase;
+letter-spacing:.1em;
+color:var(--brand-black);
+}
+
+.nav-link::after{
+content:'';
+position:absolute;
+width:0;
+height:2px;
+bottom:-6px;
+left:50%;
+background:var(--brand-gradient);
+transition:.4s;
+transform:translateX(-50%);
+}
+
+.nav-link:hover::after{
+width:100%;
+}
+
+.testimonial-card{
+background:#fff;
+border:1px solid rgba(0,0,0,.06);
+border-radius:2rem;
+padding:3rem;
+transition:.5s;
+position:relative;
+overflow:hidden;
+}
+
+.testimonial-card:hover{
+transform:translateY(-10px);
+border-color:var(--brand-blue);
+box-shadow:0 30px 60px rgba(0,119,255,.12);
+}
+
+.testimonial-card::before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:4px;
+background:var(--brand-gradient);
+transform:scaleX(0);
+transform-origin:left;
+transition:.5s;
+}
+
+.testimonial-card:hover::before{
+transform:scaleX(1);
+}
+
+.quote-mark{
+font-size:6rem;
+line-height:1;
+opacity:.08;
+position:absolute;
+top:20px;
+right:30px;
+font-family:'Playfair Display',serif;
+}
+
+.cta-primary{
+background:var(--brand-gradient);
+color:#fff;
+transition:.3s;
+}
+
+.cta-primary:hover{
+transform:translateY(-3px);
+box-shadow:0 15px 35px rgba(0,119,255,.25);
+}
+
+footer{
+border-top:1px solid #eee;
+}
+
+</style>
+</head>
+
+<body class="overflow-x-hidden">
+
+<div id="navbar"></div>
+
+<!-- HERO -->
+
+<section class="pt-52 pb-24 px-6">
+
+<div class="max-w-7xl mx-auto text-center">
+
+<div class="w-14 h-1 bg-blue-600 mx-auto mb-10"></div>
+
+<h1 class="text-5xl md:text-7xl lg:text-[6rem] leading-tight uppercase mb-10">
+Voices Behind Our
+<span class="text-gradient">Impact.</span>
+</h1>
+
+<p class="max-w-3xl mx-auto text-slate-500 text-xl leading-relaxed font-light">
+Real founders. Real businesses. Real transformation powered by E-ERA TECH.
+</p>
+
+</div>
+
+</section>
+
+<!-- TESTIMONIAL GRID -->
+
+<section class="pb-32 px-6">
+
+<div class="max-w-7xl mx-auto">
+
+<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-10">
+
+<!-- CARD -->
+
+<div class="testimonial-card">
+
+<div class="quote-mark">“</div>
+
+<p class="text-slate-600 text-lg leading-relaxed italic mb-10 relative z-10">
+EeraTech transformed our digital presence from a standard landing page to a high-converting ecosystem. Their attention to technical detail is unmatched.
+</p>
+
+<div class="flex items-center gap-4">
+
+<img
+src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200"
+class="w-16 h-16 rounded-full object-cover"
+/>
+
+<div>
+<h4 class="font-bold text-lg text-slate-900">
+David Henderson
+</h4>
+
+<p class="uppercase tracking-widest text-[11px] text-blue-600 font-bold">
+CEO, Flux Capital
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="testimonial-card">
+
+<div class="quote-mark">“</div>
+
+<p class="text-slate-600 text-lg leading-relaxed italic mb-10 relative z-10">
+The branding systems developed by the team gave our startup the professional edge we needed to secure our Series A funding.
+</p>
+
+<div class="flex items-center gap-4">
+
+<img
+src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200"
+class="w-16 h-16 rounded-full object-cover"
+/>
+
+<div>
+<h4 class="font-bold text-lg text-slate-900">
+Sarah Jenkins
+</h4>
+
+<p class="uppercase tracking-widest text-[11px] text-teal-600 font-bold">
+Founder, Bloom AI
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="testimonial-card">
+
+<div class="quote-mark">“</div>
+
+<p class="text-slate-600 text-lg leading-relaxed italic mb-10 relative z-10">
+We migrated our legacy hosting to EeraTech's node architecture and saw an immediate 40% improvement in load times.
+</p>
+
+<div class="flex items-center gap-4">
+
+<img
+src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200"
+class="w-16 h-16 rounded-full object-cover"
+/>
+
+<div>
+<h4 class="font-bold text-lg text-slate-900">
+Marcus Thorne
+</h4>
+
+<p class="uppercase tracking-widest text-[11px] text-pink-600 font-bold">
+CTO, Velo Systems
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- DUPLICATE STYLED CARDS -->
+
+<div class="testimonial-card">
+
+<div class="quote-mark">“</div>
+
+<p class="text-slate-600 text-lg leading-relaxed italic mb-10 relative z-10">
+Their strategy, branding, and web systems completely changed how clients perceive our company online.
+</p>
+
+<div class="flex items-center gap-4">
+
+<img
+src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"
+class="w-16 h-16 rounded-full object-cover"
+/>
+
+<div>
+<h4 class="font-bold text-lg text-slate-900">
+Emily Carter
+</h4>
+
+<p class="uppercase tracking-widest text-[11px] text-blue-600 font-bold">
+Director, Nova Studio
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="testimonial-card">
+
+<div class="quote-mark">“</div>
+
+<p class="text-slate-600 text-lg leading-relaxed italic mb-10 relative z-10">
+The team understands premium branding better than most agencies we’ve worked with globally.
+</p>
+
+<div class="flex items-center gap-4">
+
+<img
+src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200"
+class="w-16 h-16 rounded-full object-cover"
+/>
+
+<div>
+<h4 class="font-bold text-lg text-slate-900">
+Jonathan Blake
+</h4>
+
+<p class="uppercase tracking-widest text-[11px] text-teal-600 font-bold">
+Founder, Axis Group
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="testimonial-card">
+
+<div class="quote-mark">“</div>
+
+<p class="text-slate-600 text-lg leading-relaxed italic mb-10 relative z-10">
+From UI systems to SEO infrastructure, every execution detail felt enterprise-grade.
+</p>
+
+<div class="flex items-center gap-4">
+
+<img
+src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200"
+class="w-16 h-16 rounded-full object-cover"
+/>
+
+<div>
+<h4 class="font-bold text-lg text-slate-900">
+Ryan Mitchell
+</h4>
+
+<p class="uppercase tracking-widest text-[11px] text-pink-600 font-bold">
+COO, Elevate Labs
+</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="pb-32 px-6">
+
+<div class="max-w-5xl mx-auto text-center bg-slate-50 rounded-[3rem] p-16">
+
+<h2 class="text-5xl md:text-6xl font-bold mb-8">
+Ready To Build Your
+<span class="text-gradient">Next Success Story?</span>
+</h2>
+
+<p class="text-slate-500 text-xl leading-relaxed mb-12">
+Partner with E-ERA TECH and create a digital presence designed for authority, growth, and long-term dominance.
+</p>
+
+<a href="contact.html"
+class="cta-primary inline-flex px-12 py-6 rounded-2xl text-lg font-bold uppercase tracking-wider">
+Launch Your Project
+</a>
+
+</div>
+
+</section>
+
+
+</body>
+<div id="footer"></div>
+
+<script>
+
+fetch('navbar.html')
+.then(res => res.text())
+.then(data => {
+
+document.getElementById('navbar').innerHTML = data
+
+})
+
+fetch('Footer.html')
+.then(res => res.text())
+.then(data => {
+
+document.getElementById('footer').innerHTML = data
+
+})
+
+function toggleMenu(){
+
+const menu =
+document.getElementById('mobile-menu')
+
+menu.classList.toggle('hidden')
+
+}
+
+</script>
+</html>

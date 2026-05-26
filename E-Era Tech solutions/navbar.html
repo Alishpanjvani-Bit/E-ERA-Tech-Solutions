@@ -1,0 +1,136 @@
+<!-- NAVBAR -->
+
+<nav class="glass-nav fixed w-full z-[1000] px-6 py-4 md:px-12 transition-all">
+
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+
+        <!-- LOGO -->
+
+        <div
+        class="flex items-center space-x-4 group cursor-pointer"
+        onclick="window.location.href='index.html'">
+
+            <div class="flex flex-col">
+
+                <span
+                class="text-xl font-bold tracking-tighter text-slate-900 uppercase leading-none"
+                style="font-family: 'Poppins', sans-serif; font-weight: 900;">
+
+                    E-ERA TECH
+
+                </span>
+
+                <span
+                class="text-[9px] font-bold text-brand-blue tracking-widest uppercase">
+
+                    
+
+                </span>
+
+            </div>
+
+        </div>
+
+<!-- DESKTOP MENU -->
+<div class="hidden lg:flex space-x-10 items-center">
+
+    <a href="what we do.html" class="nav-link">
+        What we do
+    </a>
+
+    <a href="how we do.html" class="nav-link">
+        How we do
+    </a>
+
+    <a href="who we are.html" class="nav-link">
+        Who we are
+    </a>
+
+    <a href="project.html" class="nav-link">
+        Projects
+    </a>
+
+    <a href="testimonals.html" class="nav-link">
+        Testimonals
+    </a>
+
+    <a href="blogs.html" class="nav-link">
+        Blogs
+    </a>
+
+    <a href="contact.html"
+    class="cta-primary px-5 py-2.5 rounded-lg font-bold text-[11px] uppercase tracking-wider">
+
+        Book Now
+
+    </a>
+
+</div>
+
+        <!-- MOBILE BUTTON -->
+
+        <button
+        class="lg:hidden text-slate-900"
+        onclick="toggleMenu()">
+
+            <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+
+                <path d="M4 6h16M4 12h16m-7 6h7" />
+
+            </svg>
+
+        </button>
+
+    </div>
+
+</nav>
+
+<!-- MOBILE MENU -->
+
+<div
+id="mobile-menu"
+class="hidden fixed inset-0 bg-white z-[2000] flex flex-col items-center justify-center space-y-8 p-6 text-center">
+
+    <button
+    class="absolute top-8 right-8 text-slate-900"
+    onclick="toggleMenu()">
+
+        <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+
+            <path d="M6 18L18 6M6 6l12 12"/>
+
+        </svg>
+
+    </button>
+
+    <a href="what-we-do.html" class="text-4xl font-black text-slate-900 uppercase tracking-tighter">
+
+        What we do
+
+    </a>
+
+    <a href="how-we-do.html" class="text-4xl font-black text-slate-900 uppercase tracking-tighter">
+
+        How we do
+
+    </a>
+
+    <a href="who-we-are.html" class="text-4xl font-black text-slate-900 uppercase tracking-tighter">
+
+        Who we are
+
+    </a>
+
+    <a href="testimonials.html" class="text-4xl font-black text-slate-900 uppercase tracking-tighter">
+
+        Testimonials
+
+    </a>
+
+    <a href="blogs.html" class="text-4xl font-black text-slate-900 uppercase tracking-tighter">
+
+        Blogs
+
+    </a>
+
+</div>
